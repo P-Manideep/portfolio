@@ -1,43 +1,1254 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" class="dark">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Manideep Pothkan — Full Stack Developer building AI-powered applications with React, FastAPI and Node.js.">
-<title>Manideep Pothkan — Full Stack Developer</title>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
-:root{--bg:#070909;--panel:#0d1010;--text:#edf0eb;--muted:#929a94;--line:#202522;--lime:#caff55;--max:1180px}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Manrope,Arial,sans-serif}body:has(.modal.open){overflow:hidden}a{color:inherit;text-decoration:none}button{font:inherit}.noise{position:fixed;inset:0;pointer-events:none;opacity:.025;z-index:99;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}.nav{position:fixed;z-index:20;top:0;left:0;right:0;height:76px;padding:0 max(20px,calc((100vw - var(--max))/2));display:flex;align-items:center;justify-content:space-between;transition:.3s}.nav.scrolled{background:rgba(7,9,9,.84);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}.brand{font:700 22px Space Grotesk}.brand b{color:var(--lime)}.links{display:flex;gap:28px;align-items:center;font:500 11px 'DM Mono';text-transform:uppercase;letter-spacing:.1em;color:#a4aaa5}.links a:hover{color:var(--lime)}.pill{border:1px solid var(--line);padding:10px 14px;border-radius:999px}.menu{display:none;background:none;border:0;color:white;font-size:22px}.hero,.section{max-width:var(--max);margin:auto;padding-left:24px;padding-right:24px}.hero{min-height:100vh;padding-top:150px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:40px;position:relative}.eyebrow,.label,.mono{font:500 10px 'DM Mono';letter-spacing:.13em;text-transform:uppercase;color:#747c76}.eyebrow{display:flex;gap:9px;align-items:center}.pulse{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 18px #caff55;animation:blink 1.8s infinite}@keyframes blink{50%{opacity:.3}}h1{font:700 clamp(58px,8vw,106px)/.9 'Space Grotesk';letter-spacing:-.065em;margin:26px 0 28px}h1 em,h2 em{font-style:normal;color:var(--lime)}.hero p{max-width:650px;color:var(--muted);font-size:16px;line-height:1.85}.actions{display:flex;gap:10px;flex-wrap:wrap;margin:30px 0}.btn{border:1px solid var(--line);padding:13px 16px;border-radius:5px;font:500 11px 'DM Mono';display:inline-flex;gap:18px;align-items:center;transition:.2s}.btn.primary{background:var(--lime);color:#0b0e08;border-color:var(--lime)}.btn:hover{transform:translateY(-2px)}.meta{display:flex;gap:12px}.terminal{background:#0c0f0f;border:1px solid var(--line);border-radius:8px;box-shadow:0 25px 90px #0008;transform:rotate(-3deg);animation:float 5s ease-in-out infinite}@keyframes float{50%{transform:rotate(-3deg) translateY(-10px)}}.termbar{height:40px;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 14px;gap:6px}.termbar i{width:7px;height:7px;border-radius:50%;background:#4c514e}.termbar span{font:10px 'DM Mono';color:#69716b;margin-left:9px}.terminal pre{padding:25px;margin:0;font:12px/2 'DM Mono';color:#adb4ae;white-space:pre-wrap}.terminal .kw{color:#c4a4ff}.terminal .str{color:var(--lime)}.termfoot{border-top:1px solid var(--line);padding:11px 14px;font:10px 'DM Mono';color:#68706a}.section{padding-top:125px;padding-bottom:125px;border-top:1px solid var(--line)}.aboutgrid{display:grid;grid-template-columns:1fr 1fr;gap:80px;margin-top:50px}.section h2{font:600 clamp(42px,5vw,70px)/1 'Space Grotesk';letter-spacing:-.055em;margin:0}.aboutcopy{color:var(--muted);line-height:1.9;font-size:14px}.aboutcopy .lead{font-size:19px;color:var(--text)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;border-top:1px solid var(--line);margin-top:35px;padding-top:20px}.stats strong{font:600 27px 'Space Grotesk';display:block}.stats small{font:9px 'DM Mono';text-transform:uppercase;color:#6f7771}.workhead{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-bottom:35px}.filters{display:flex;gap:7px;flex-wrap:wrap}.filter{background:none;color:#788078;border:1px solid var(--line);padding:8px 10px;border-radius:999px;font:10px 'DM Mono';cursor:pointer}.filter.active,.filter:hover{color:#10130d;background:var(--lime);border-color:var(--lime)}.projects{border-top:1px solid var(--line)}.project{display:grid;grid-template-columns:55px 1fr 110px;gap:20px;padding:30px 0;border-bottom:1px solid var(--line);transition:.25s}.project:hover{padding-left:10px;background:linear-gradient(90deg,#caff5508,transparent)}.num{font:11px 'DM Mono';color:#59605a}.project h3{font:600 30px 'Space Grotesk';margin:0 0 9px;letter-spacing:-.04em}.project p{color:var(--muted);font-size:13px;line-height:1.7;max-width:750px}.chips{display:flex;gap:6px;flex-wrap:wrap;margin:15px 0}.chip{border:1px solid var(--line);border-radius:999px;padding:5px 8px;font:9px 'DM Mono';color:#9aa19b}.project ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:12px;color:#747c76;font:10px 'DM Mono'}.project li:before{content:'→ ';color:var(--lime)}.repo{font:10px 'DM Mono';color:#737b75;text-align:right}.repo:hover{color:var(--lime)}.skillgrid{display:grid;grid-template-columns:repeat(3,1fr);margin-top:45px;border:1px solid var(--line);gap:1px;background:var(--line)}.skill{background:var(--bg);padding:25px;min-height:170px}.skill h3{font:500 11px 'DM Mono';color:var(--lime);text-transform:uppercase;margin:0 0 20px}.skill div{display:flex;flex-wrap:wrap;gap:9px}.skill span{font-size:12px;color:#a5aca6}.timeline{margin-top:50px;margin-left:8px;position:relative}.timeline:before{content:'';position:absolute;left:3px;top:0;bottom:0;width:1px;background:var(--line)}.job{position:relative;display:grid;grid-template-columns:180px 1fr;gap:45px;padding:0 0 70px 30px}.job:before{content:'';position:absolute;left:0;top:4px;width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 1px var(--lime)}.job h3{font:600 28px 'Space Grotesk';margin:0 0 5px}.company{color:var(--lime);font:10px 'DM Mono';letter-spacing:.1em}.job p,.job li{color:var(--muted);font-size:13px;line-height:1.8}.job ul{padding-left:17px}.certs{display:grid;grid-template-columns:1fr 1fr;margin-top:40px;border-top:1px solid var(--line);border-left:1px solid var(--line)}.cert{padding:20px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;gap:15px}.cert b{color:var(--lime);font:10px 'DM Mono'}.cert span{font-size:13px;color:#adb4ae}.contact{min-height:75vh;display:flex;align-items:center}.contact h2{font-size:clamp(62px,9vw,120px);margin:40px 0 25px}.contact p{max-width:580px;color:var(--muted);line-height:1.8}.resume-card{margin-top:35px;border:1px solid var(--line);background:#0b0e0e;padding:18px;display:flex;align-items:center;justify-content:space-between;gap:20px;max-width:720px}.resume-card strong{display:block;font:14px 'Space Grotesk'}.resume-card small{color:#69716b;font:10px 'DM Mono'}.resume-actions{display:flex;gap:8px;flex-wrap:wrap}footer{max-width:var(--max);margin:auto;padding:25px 24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;color:#626a64;font:10px 'DM Mono'}footer div{display:flex;gap:18px}.reveal{opacity:0;transform:translateY(20px);transition:.75s ease}.reveal.show{opacity:1;transform:none}.modal{position:fixed;z-index:50;inset:0;background:#000c;display:none;place-items:center;padding:25px}.modal.open{display:grid}.modalbox{width:min(1000px,100%);height:min(90vh,900px);background:#0c0f0f;border:1px solid var(--line);display:flex;flex-direction:column}.modalhead{height:52px;padding:0 15px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);font:11px 'DM Mono'}.close{background:none;border:0;color:#aaa;font-size:20px;cursor:pointer}.pdf{width:100%;height:100%;border:0}.toast{position:fixed;right:20px;bottom:20px;background:var(--lime);color:#0b0d09;padding:12px 15px;border-radius:5px;font:10px 'DM Mono';transform:translateY(100px);transition:.3s;z-index:80}.toast.show{transform:none}@media(max-width:800px){.links{display:none}.menu{display:block}.hero{grid-template-columns:1fr;padding-top:125px}.heroart{margin-top:30px}.aboutgrid{grid-template-columns:1fr;gap:25px}.workhead{display:block}.filters{margin-top:20px}.project{grid-template-columns:35px 1fr}.repo{display:none}.skillgrid{grid-template-columns:1fr 1fr}.job{grid-template-columns:1fr;gap:8px}.certs{grid-template-columns:1fr}}@media(max-width:520px){h1{font-size:55px}.skillgrid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.stats div:last-child{grid-column:1/-1}.resume-card{display:block}.resume-actions{margin-top:15px}footer{display:block}footer div{margin-top:12px}}
-</style></head>
-<body>
-<div class="noise"></div>
-<header class="nav" id="nav"><a class="brand" href="#top">MP<b>.</b></a><button class="menu" id="menu">☰</button><nav class="links" id="links"><a href="#about">About</a><a href="#work">Work</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#contact" class="pill">Let's talk ↗</a></nav></header>
-<main id="top">
-<section class="hero">
-<div class="reveal"><div class="eyebrow"><span class="pulse"></span> AVAILABLE FOR SDE / FULL-STACK ROLES</div><h1>I build software<br><em>that thinks.</em></h1><p>Full Stack Developer focused on React, FastAPI, Node.js and AI-powered applications. I like understanding systems from first principles — then shipping them.</p><div class="actions"><a class="btn primary" href="#work">View selected work ↗</a><button class="btn" onclick="openResume()">View resume ↗</button><a class="btn" href="https://github.com/P-Manideep" target="_blank">GitHub ↗</a></div><div class="meta mono"><span>HYDERABAD, INDIA</span><span>·</span><span>OPEN TO WORK</span></div></div>
-<div class="terminal reveal"><div class="termbar"><i></i><i></i><i></i><span>manideep.ts</span></div><pre><span class="kw">const</span> developer = {
-  name: <span class="str">"Manideep Pothkan"</span>,
-  focus: <span class="str">"full-stack"</span>,
-  stack: [<span class="str">"React"</span>, <span class="str">"FastAPI"</span>],
-  builds: <span class="str">"AI-powered systems"</span>
-};</pre><div class="termfoot">● shipping ideas → production</div></div>
-</section>
-<section id="about" class="section reveal"><div class="label">01 / ABOUT</div><div class="aboutgrid"><h2>Curious by default.<br><span style="color:#646b65">Builder by choice.</span></h2><div class="aboutcopy"><p class="lead">I’m a full-stack developer who learns by building from scratch.</p><p>Over the past year, I’ve shipped an AI-powered stock trading simulator, implemented a blockchain to understand consensus at a fundamental level, and designed an audit system that captures the reasoning behind automated decisions.</p><p>Before that, I spent six months at ADVI Group working on Python simulation modules for autonomous-vehicle testing — my first exposure to production-grade engineering, Agile workflows and collaborative development.</p><div class="stats"><div><strong>5+</strong><small>featured projects</small></div><div><strong>6 mo</strong><small>industry internship</small></div><div><strong>100K+</strong><small>synthetic records</small></div></div></div></div></section>
-<section id="work" class="section reveal"><div class="workhead"><div class="label">02 / SELECTED WORK</div><div class="filters"><button class="filter active" data-filter="all">ALL</button><button class="filter" data-filter="ai">AI / DATA</button><button class="filter" data-filter="systems">SYSTEMS</button><button class="filter" data-filter="web">WEB</button></div></div><div class="projects">
-<article class="project" data-tags="ai web"><div class="num">01</div><div><h3>AI-Powered Stock Trading Platform</h3><p>A full-stack trading simulator with live stock tracking, technical-indicator signals and portfolio analytics.</p><div class="chips"><span class="chip">React</span><span class="chip">FastAPI</span><span class="chip">SQLite</span><span class="chip">scikit-learn</span></div><ul><li>RSI / MACD / Bollinger Bands</li><li>100+ US / Indian stocks</li><li>P/L + Sharpe analytics</li></ul></div><a class="repo" href="https://github.com/P-Manideep" target="_blank">GITHUB ↗</a></article>
-<article class="project" data-tags="systems web"><div class="num">02</div><div><h3>VerifyChain</h3><p>A document verification platform built around a custom blockchain with Proof-of-Work and SHA-256 hashing.</p><div class="chips"><span class="chip">TypeScript</span><span class="chip">React</span><span class="chip">FastAPI</span><span class="chip">PostgreSQL</span></div><ul><li>Custom chain implementation</li><li>JWT + bcrypt auth</li><li>Hash-based document integrity</li></ul></div><a class="repo" href="https://github.com/P-Manideep" target="_blank">GITHUB ↗</a></article>
-<article class="project" data-tags="systems ai"><div class="num">03</div><div><h3>Decision Audit System</h3><p>An explainable audit trail system capturing decision execution traces for compliance, debugging and review.</p><div class="chips"><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">MongoDB</span><span class="chip">Docker</span></div><ul><li>Decision execution traces</li><li>Version history + rollback</li><li>Human-readable explanations</li></ul></div><a class="repo" href="https://github.com/P-Manideep" target="_blank">GITHUB ↗</a></article>
-<article class="project" data-tags="ai"><div class="num">04</div><div><h3>Synthetic Data Generator</h3><p>Streamlit platform generating 100K+ realistic records for machine-learning testing and data-quality validation.</p><div class="chips"><span class="chip">Python</span><span class="chip">Pandas</span><span class="chip">Faker</span><span class="chip">Plotly</span></div><ul><li>Configurable distributions</li><li>Data-quality validation</li><li>Interactive visualizations</li></ul></div><a class="repo" href="https://github.com/P-Manideep" target="_blank">GITHUB ↗</a></article>
-<article class="project" data-tags="web"><div class="num">05</div><div><h3>Vidhya</h3><p>Student-alumni networking platform connecting students with mentors for career guidance and job referrals.</p><div class="chips"><span class="chip">React</span><span class="chip">Node.js</span><span class="chip">Express</span><span class="chip">MySQL</span></div><ul><li>JWT authentication</li><li>Role-based access control</li><li>Normalized MySQL schema</li></ul></div><a class="repo" href="https://github.com/P-Manideep" target="_blank">GITHUB ↗</a></article>
-</div></section>
-<section id="skills" class="section reveal"><div class="label">03 / TOOLKIT</div><div class="skillgrid"><div class="skill"><h3>Frontend</h3><div><span>React.js</span><span>JavaScript</span><span>TypeScript</span><span>HTML</span><span>CSS</span><span>Tailwind CSS</span><span>Material UI</span></div></div><div class="skill"><h3>Backend</h3><div><span>Python</span><span>FastAPI</span><span>Flask</span><span>Node.js</span><span>Express.js</span><span>REST APIs</span></div></div><div class="skill"><h3>Data</h3><div><span>PostgreSQL</span><span>MySQL</span><span>MongoDB</span><span>SQLite</span><span>Pandas</span><span>NumPy</span></div></div><div class="skill"><h3>Engineering</h3><div><span>Git</span><span>Docker</span><span>JWT</span><span>pytest</span><span>Vercel</span><span>Streamlit Cloud</span></div></div><div class="skill"><h3>ML & Data</h3><div><span>scikit-learn</span><span>Technical Analysis</span><span>Plotly</span><span>Streamlit</span><span>yfinance</span></div></div><div class="skill"><h3>Systems</h3><div><span>Blockchain</span><span>Proof-of-Work</span><span>SHA-256</span><span>WebSockets</span></div></div></div></section>
-<section id="experience" class="section reveal"><div class="label">04 / EXPERIENCE & EDUCATION</div><div class="timeline"><article class="job"><div class="mono">JAN 2025 — JUN 2025</div><div><h3>Python Developer Intern</h3><div class="company">ADVI GROUP OF COMPANIES · HYDERABAD</div><ul><li>Developed Python-based simulation scripts for autonomous-vehicle systems, processing sensor data and modeling vehicle behavior.</li><li>Collaborated with senior developers in Agile sprints to translate requirements into modular, reusable Python code.</li><li>Maintained Git workflows, peer reviews and wrote unit tests with pytest.</li></ul></div></article><article class="job"><div class="mono">2021 — 2025</div><div><h3>B.Tech — Computer Science & Business Systems</h3><div class="company">VIGNANA BHARATHI INSTITUTE OF TECHNOLOGY · HYDERABAD</div><p>Graduated in 2025 · CGPA 7.0</p></div></article></div><div class="label" style="margin-top:10px">05 / CERTIFICATIONS</div><div class="certs"><div class="cert"><b>01</b><span>AWS Academy Cloud Foundations</span></div><div class="cert"><b>02</b><span>DSA using Java — Infosys</span></div><div class="cert"><b>03</b><span>Google Data Analytics Professional Certificate</span></div><div class="cert"><b>04</b><span>Solutions Architecture Job Simulation — Forage</span></div><div class="cert"><b>05</b><span>Software Development — Datacom</span></div></div></section>
-<section id="contact" class="section contact reveal"><div><div class="label">06 / CONTACT</div><h2>Have an idea?<br><em>Let's build it.</em></h2><p>I’m open to full-stack, React and SDE opportunities, collaborations and interesting engineering problems.</p><div class="actions"><a class="btn primary" href="mailto:pothkanmanideep@gmail.com">pothkanmanideep@gmail.com ↗</a><a class="btn" href="https://www.linkedin.com/in/manideep-pothkan/" target="_blank">LinkedIn ↗</a></div><div class="resume-card"><div><strong>Manideep Pothkan — Resume</strong><small>PDF · latest resume provided for this portfolio</small></div><div class="resume-actions"><button class="btn primary" onclick="openResume()">Preview</button><a class="btn" href="Manideep-Pothkan-Resume.pdf" download>Download</a></div></div></div></section>
-</main><footer><span>© <span id="year"></span> MANIDEEP POTHKAN</span><div><a href="https://github.com/P-Manideep" target="_blank">GITHUB</a><a href="https://www.linkedin.com/in/manideep-pothkan/" target="_blank">LINKEDIN</a><a href="mailto:pothkanmanideep@gmail.com">EMAIL</a></div></footer>
-<div class="modal" id="modal"><div class="modalbox"><div class="modalhead"><span>MANIDEEP-POTHKAN-RESUME.PDF</span><button class="close" onclick="closeResume()">×</button></div><iframe class="pdf" src="Manideep-Pothkan-Resume.pdf"></iframe></div></div><div class="toast" id="toast">Copied</div>
-<script>
-const nav=document.getElementById('nav');addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>20));document.getElementById('year').textContent=new Date().getFullYear();
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show')}),{threshold:.12});document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
-const menu=document.getElementById('menu'),links=document.getElementById('links');menu.onclick=()=>{links.style.display=links.style.display==='flex'?'':'flex';links.style.position='absolute';links.style.top='76px';links.style.left='0';links.style.right='0';links.style.padding='25px';links.style.background='#080a0a';links.style.flexDirection='column';links.style.alignItems='flex-start'};
-document.querySelectorAll('.filter').forEach(btn=>btn.onclick=()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));btn.classList.add('active');const f=btn.dataset.filter;document.querySelectorAll('.project').forEach(p=>p.style.display=f==='all'||p.dataset.tags.includes(f)?'grid':'none')});
-function openResume(){document.getElementById('modal').classList.add('open')}function closeResume(){document.getElementById('modal').classList.remove('open')}document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeResume()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeResume()});
-</script></body></html>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manideep Pothkan — Full-Stack &amp; AI Systems Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Space Grotesk', 'Inter', 'sans-serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#070909',
+            surface: '#0f1314',
+            surfaceLight: '#161b1d',
+            limeAccent: '#caff55',
+            limeDim: '#a6db32',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #4d7c0f;
+      --accent-bg: #ecfccb;
+      --accent-fg: #1a2e05;
+    }
+    html.dark {
+      --bg: #070909;
+      --surface: #0e1213;
+      --surface-2: #151b1c;
+      --border: #232c2e;
+      --text: #edf0eb;
+      --muted: #98a29f;
+      --accent: #caff55;
+      --accent-bg: rgba(202, 255, 85, 0.12);
+      --accent-fg: #070909;
+    }
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--text);
+    }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+    .grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+      background-size: 44px 44px;
+    }
+    html.dark .grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(202, 255, 85, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(202, 255, 85, 0.045) 1px, transparent 1px);
+    }
+    .glass-nav {
+      background: rgba(248, 250, 252, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    html.dark .glass-nav {
+      background: rgba(7, 9, 9, 0.82);
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+      box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.25);
+    }
+    html.dark .card-hover:hover {
+      box-shadow: 0 14px 36px -14px rgba(202, 255, 85, 0.14);
+    }
+    .btn-accent {
+      background: var(--accent);
+      color: var(--accent-fg);
+      font-weight: 600;
+      transition: transform 0.16s ease, opacity 0.16s ease;
+    }
+    html:not(.dark) .btn-accent {
+      color: #ffffff;
+    }
+    .btn-accent:hover { opacity: 0.92; transform: translateY(-1px); }
+    .pill-active {
+      background: var(--accent);
+      color: var(--accent-fg);
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+    html:not(.dark) .pill-active {
+      color: #ffffff;
+    }
+    .nav-link.active {
+      color: var(--accent);
+    }
+    .skill-highlight {
+      border-color: var(--accent) !important;
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+    .cursor-blink {
+      display: inline-block;
+      width: 8px;
+      height: 1.05em;
+      background: var(--accent);
+      vertical-align: middle;
+      animation: blink 1.05s steps(1) infinite;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+    @media print {
+      body > *:not(#resumeModal) { display: none !important; }
+      #resumeModal {
+        position: static !important;
+        inset: auto !important;
+        background: #ffffff !important;
+        padding: 0 !important;
+        display: block !important;
+      }
+      #resumeModal .no-print { display: none !important; }
+      #resumeSheet {
+        box-shadow: none !important;
+        border: none !important;
+        max-height: none !important;
+        overflow: visible !important;
+        color: #111827 !important;
+        background: #ffffff !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-limeAccent selection:text-obsidian">
+
+  <!-- Scroll Progress Bar -->
+  <div id="scrollProgress" class="fixed top-0 left-0 h-[2.5px] z-50 transition-all duration-75" style="width: 0%; background: var(--accent);"></div>
+
+  <!-- Navbar -->
+  <header class="glass-nav fixed top-0 inset-x-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="font-display font-bold text-xl tracking-tight flex items-center gap-1.5">
+        <span>MP</span><span style="color: var(--accent);">.</span>
+        <span class="hidden sm:inline-block text-xs font-mono font-normal px-2 py-0.5 rounded-full border" style="border-color: var(--border); color: var(--muted);">v2.0</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium" style="color: var(--muted);">
+        <a href="#about" class="nav-link hover:opacity-100 transition-colors">About</a>
+        <a href="#work" class="nav-link hover:opacity-100 transition-colors">Projects</a>
+        <a href="#skills" class="nav-link hover:opacity-100 transition-colors">Stack</a>
+        <a href="#experience" class="nav-link hover:opacity-100 transition-colors">Experience</a>
+        <a href="#contact" class="nav-link hover:opacity-100 transition-colors">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button id="cmdPaletteBtn" type="button" class="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-mono border transition-colors hover:opacity-90" style="border-color: var(--border); background: var(--surface-2); color: var(--muted);" title="Open Command Palette (Ctrl+K)">
+          <i data-lucide="search" class="w-3.5 h-3.5"></i>
+          <span>Quick Jump</span>
+          <kbd class="px-1.5 py-0.5 text-[10px] rounded border" style="border-color: var(--border);">⌘K</kbd>
+        </button>
+
+        <button id="themeToggle" type="button" class="p-2 rounded-lg border transition-colors" style="border-color: var(--border); background: var(--surface-2);" aria-label="Toggle color theme" title="Toggle Dark/Light Theme">
+          <i id="themeIcon" data-lucide="sun" class="w-4 h-4"></i>
+        </button>
+
+        <button id="openResumeNav" type="button" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold btn-accent">
+          <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+          <span>Resume</span>
+        </button>
+
+        <button id="mobileMenuBtn" type="button" class="md:hidden p-2 rounded-lg border" style="border-color: var(--border); background: var(--surface-2);" aria-label="Open navigation menu">
+          <i data-lucide="menu" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobileMenu" class="hidden md:hidden border-t px-4 py-4 space-y-2" style="border-color: var(--border); background: var(--surface);">
+      <a href="#about" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium hover:opacity-80">About</a>
+      <a href="#work" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium hover:opacity-80">Projects</a>
+      <a href="#skills" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium hover:opacity-80">Stack</a>
+      <a href="#experience" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium hover:opacity-80">Experience</a>
+      <a href="#contact" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium hover:opacity-80">Contact</a>
+      <div class="pt-2 flex gap-2">
+        <button id="openResumeMobile" type="button" class="flex-1 py-2 rounded-lg text-xs font-semibold btn-accent">Interactive Resume</button>
+        <button id="cmdPaletteMobile" type="button" class="px-3 py-2 rounded-lg text-xs font-mono border" style="border-color: var(--border);">⌘K Search</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="pt-16">
+    <!-- Hero Section -->
+    <section class="grid-bg relative border-b" style="border-color: var(--border);">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20 lg:py-24">
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+          <!-- Left Copy -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-mono border" style="border-color: var(--border); background: var(--surface);">
+              <span class="w-2 h-2 rounded-full animate-pulse" style="background: var(--accent);"></span>
+              <span>AVAILABLE FOR SDE &amp; FULL-STACK ROLES · HYDERABAD, IN</span>
+            </div>
+
+            <div class="space-y-3">
+              <h1 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl tracking-tight leading-[1.06]">
+                I ship software that <span style="color: var(--accent);">thinks &amp; scales.</span>
+              </h1>
+              <p class="font-mono text-sm sm:text-base flex items-center gap-2" style="color: var(--muted);">
+                <span style="color: var(--accent);">&gt;</span>
+                <span id="roleTyper">Full-Stack Engineer (React + FastAPI)</span><span class="cursor-blink"></span>
+              </p>
+            </div>
+
+            <p class="text-base sm:text-lg leading-relaxed max-w-2xl" style="color: var(--muted);">
+              I'm <strong style="color: var(--text);">Manideep Pothkan</strong> — a Computer Science &amp; Business Systems engineer building end-to-end production apps across <strong style="color: var(--text);">React, TypeScript, FastAPI, Node.js, and PostgreSQL</strong>. From zero-knowledge blockchain notarization to live AI trading simulators and wholesale commerce.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <a href="#work" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm btn-accent">
+                <span>Explore Live Projects</span>
+                <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+              </a>
+              <button id="openResumeHero" type="button" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-medium border transition-colors hover:opacity-90" style="border-color: var(--border); background: var(--surface);">
+                <i data-lucide="file-text" class="w-4 h-4"></i>
+                <span>View Resume</span>
+              </button>
+              <a href="https://github.com/P-Manideep" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium border transition-colors hover:opacity-90" style="border-color: var(--border); background: var(--surface);">
+                <i data-lucide="github" class="w-4 h-4"></i>
+                <span>GitHub</span>
+              </a>
+              <a href="https://www.linkedin.com/in/manideep-pothkan/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium border transition-colors hover:opacity-90" style="border-color: var(--border); background: var(--surface);">
+                <i data-lucide="linkedin" class="w-4 h-4"></i>
+                <span>LinkedIn</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Interactive Terminal -->
+          <div class="lg:col-span-5">
+            <div class="card rounded-2xl overflow-hidden shadow-2xl">
+              <div class="px-4 py-2.5 border-b flex items-center justify-between" style="border-color: var(--border); background: var(--surface-2);">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-red-500/80"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400/80"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></span>
+                </div>
+                <span class="font-mono text-xs" style="color: var(--muted);">manideep@hyderabad: ~</span>
+                <button id="clearTermBtn" type="button" class="text-[11px] font-mono px-2 py-0.5 rounded border hover:opacity-80" style="border-color: var(--border); color: var(--muted);">clear</button>
+              </div>
+
+              <div id="terminalOutput" class="p-4 font-mono text-xs sm:text-[13px] leading-relaxed h-64 overflow-y-auto space-y-2" style="background: var(--surface);">
+                <div style="color: var(--muted);">// Interactive dev shell — try typing a command or click a chip below</div>
+                <div><span style="color: var(--accent);">➜</span> <span class="font-semibold">whoami</span></div>
+                <div class="pl-3" style="color: var(--muted);">Manideep Pothkan · B.Tech CSBS (VBIT '25) · Ex-Python Intern @ ADVI Group · 4 live production deployments</div>
+                <div><span style="color: var(--accent);">➜</span> <span class="font-semibold">status --deployments</span></div>
+                <div class="pl-3 space-y-0.5" style="color: var(--muted);">
+                  <div><span class="text-emerald-500">●</span> verifychain-platform.vercel.app <span class="opacity-70">(React/TS + FastAPI + Neon)</span></div>
+                  <div><span class="text-emerald-500">●</span> ai-stock-trading-platform-ruby.vercel.app <span class="opacity-70">(Live yfinance + ML)</span></div>
+                  <div><span class="text-emerald-500">●</span> dokanpro.vercel.app <span class="opacity-70">(Wholesale + Supabase)</span></div>
+                </div>
+              </div>
+
+              <div class="px-3 py-2 border-t flex flex-wrap gap-1.5" style="border-color: var(--border); background: var(--surface-2);">
+                <button type="button" data-term-cmd="help" class="term-chip text-[11px] font-mono px-2 py-1 rounded-md border hover:opacity-80" style="border-color: var(--border); background: var(--surface);">help</button>
+                <button type="button" data-term-cmd="projects" class="term-chip text-[11px] font-mono px-2 py-1 rounded-md border hover:opacity-80" style="border-color: var(--border); background: var(--surface);">projects</button>
+                <button type="button" data-term-cmd="skills" class="term-chip text-[11px] font-mono px-2 py-1 rounded-md border hover:opacity-80" style="border-color: var(--border); background: var(--surface);">skills</button>
+                <button type="button" data-term-cmd="hash Manideep" class="term-chip text-[11px] font-mono px-2 py-1 rounded-md border hover:opacity-80" style="border-color: var(--border); background: var(--surface);">hash Manideep</button>
+                <button type="button" data-term-cmd="contact" class="term-chip text-[11px] font-mono px-2 py-1 rounded-md border hover:opacity-80" style="border-color: var(--border); background: var(--surface);">contact</button>
+              </div>
+
+              <form id="terminalForm" class="px-4 py-2.5 border-t flex items-center gap-2 font-mono text-xs" style="border-color: var(--border); background: var(--surface);">
+                <span style="color: var(--accent);">➜</span>
+                <input id="terminalInput" type="text" autocomplete="off" placeholder="Type help, projects, hash <text>, contact..." class="w-full bg-transparent outline-none" style="color: var(--text);" />
+                <button type="submit" class="text-[11px] px-2.5 py-1 rounded font-semibold btn-accent">Run</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About & Impact Metrics -->
+    <section id="about" class="py-16 sm:py-20 border-b" style="border-color: var(--border);">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-5 space-y-3">
+            <p class="font-mono text-xs uppercase tracking-widest" style="color: var(--accent);">01 / About</p>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-tight">Curious by default.<br />Builder by choice.</h2>
+          </div>
+          <div class="lg:col-span-7 space-y-6">
+            <p class="text-base leading-relaxed" style="color: var(--muted);">
+              I enjoy taking ideas from database schema design to live cloud deployments. During my 6-month internship at <strong style="color: var(--text);">ADVI Group of Companies</strong>, I wrote modular Python simulation scripts for autonomous-vehicle testing, collaborated through Git code reviews, and built automated <code class="font-mono text-xs px-1.5 py-0.5 rounded" style="background: var(--surface-2);">pytest</code> suites. Outside work, I ship full-stack products spanning cryptography, fintech analytics, wholesale commerce, and ML data tooling.
+            </p>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div class="card rounded-xl p-4">
+                <div class="font-display font-bold text-2xl sm:text-3xl" style="color: var(--accent);">4</div>
+                <div class="text-xs font-mono mt-1" style="color: var(--muted);">Live Deployments</div>
+              </div>
+              <div class="card rounded-xl p-4">
+                <div class="font-display font-bold text-2xl sm:text-3xl" style="color: var(--accent);">6 mo</div>
+                <div class="text-xs font-mono mt-1" style="color: var(--muted);">Python Internship</div>
+              </div>
+              <div class="card rounded-xl p-4">
+                <div class="font-display font-bold text-2xl sm:text-3xl" style="color: var(--accent);">100K+</div>
+                <div class="text-xs font-mono mt-1" style="color: var(--muted);">Synthetic Records</div>
+              </div>
+              <div class="card rounded-xl p-4">
+                <div class="font-display font-bold text-2xl sm:text-3xl" id="githubRepoCount" style="color: var(--accent);">6</div>
+                <div class="text-xs font-mono mt-1" style="color: var(--muted);">Public Repos</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selected Work / Projects -->
+    <section id="work" class="py-16 sm:py-20 border-b" style="border-color: var(--border);">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div class="space-y-2">
+            <p class="font-mono text-xs uppercase tracking-widest" style="color: var(--accent);">02 / Selected Work</p>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-tight">Production &amp; Open-Source Projects</h2>
+          </div>
+          <div class="flex items-center gap-2 text-xs font-mono" style="color: var(--muted);">
+            <span id="githubSyncDot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            <span id="githubSyncStatus">Synced with GitHub (@P-Manideep)</span>
+          </div>
+        </div>
+
+        <!-- Filter & Search Controls -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+          <div id="projectFilters" class="flex flex-wrap gap-2">
+            <button type="button" data-filter="all" class="filter-btn pill-active px-3.5 py-1.5 rounded-full text-xs font-mono border transition-colors" style="border-color: var(--border);">All (4)</button>
+            <button type="button" data-filter="fullstack" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-mono border transition-colors" style="border-color: var(--border); background: var(--surface);">Full-Stack</button>
+            <button type="button" data-filter="ai" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-mono border transition-colors" style="border-color: var(--border); background: var(--surface);">AI &amp; Data</button>
+            <button type="button" data-filter="systems" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-mono border transition-colors" style="border-color: var(--border); background: var(--surface);">Blockchain &amp; Systems</button>
+          </div>
+          <div class="relative sm:w-64">
+            <i data-lucide="search" class="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2" style="color: var(--muted);"></i>
+            <input id="projectSearch" type="text" placeholder="Filter by tech or name..." class="w-full pl-9 pr-3 py-1.5 rounded-xl text-xs font-mono border outline-none focus:ring-1" style="border-color: var(--border); background: var(--surface); color: var(--text);" />
+          </div>
+        </div>
+
+        <!-- Active Skill Filter Indicator -->
+        <div id="activeSkillBanner" class="hidden items-center justify-between px-4 py-2.5 rounded-xl text-xs font-mono border" style="border-color: var(--accent); background: var(--accent-bg);">
+          <span>Highlighting projects using <strong id="activeSkillName"></strong></span>
+          <button id="clearSkillFilter" type="button" class="underline font-semibold">Reset filter</button>
+        </div>
+
+        <!-- Projects Grid -->
+        <div id="projectsGrid" class="grid md:grid-cols-2 gap-5"></div>
+      </div>
+    </section>
+
+    <!-- Interactive Tech Stack -->
+    <section id="skills" class="py-16 sm:py-20 border-b" style="border-color: var(--border);">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div class="space-y-2">
+            <p class="font-mono text-xs uppercase tracking-widest" style="color: var(--accent);">03 / Engineering Stack</p>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-tight">Interactive Toolkit</h2>
+          </div>
+          <p class="text-xs sm:text-sm font-mono" style="color: var(--muted);">Click any skill badge to filter matching projects above</p>
+        </div>
+
+        <div id="skillsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- Experience, Education & Certifications -->
+    <section id="experience" class="py-16 sm:py-20 border-b" style="border-color: var(--border);">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-12">
+        <div class="space-y-2">
+          <p class="font-mono text-xs uppercase tracking-widest" style="color: var(--accent);">04 / Experience &amp; Education</p>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-tight">Background &amp; Credentials</h2>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-8">
+          <!-- Timeline -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="card rounded-2xl p-6 space-y-4">
+              <div class="flex flex-wrap items-start justify-between gap-2">
+                <div>
+                  <span class="font-mono text-[11px] uppercase px-2 py-0.5 rounded-full" style="background: var(--accent-bg); color: var(--accent);">Internship</span>
+                  <h3 class="font-display font-bold text-xl mt-2">Python Developer Intern</h3>
+                  <p class="text-sm font-medium" style="color: var(--muted);">ADVI Group of Companies · Hyderabad, India</p>
+                </div>
+                <span class="font-mono text-xs px-2.5 py-1 rounded-lg border" style="border-color: var(--border); color: var(--muted);">Jan 2025 — Jun 2025</span>
+              </div>
+              <ul class="space-y-2 text-sm leading-relaxed" style="color: var(--muted);">
+                <li class="flex gap-2.5"><span style="color: var(--accent);">▸</span><span>Developed Python simulation scripts for autonomous-vehicle systems, processing sensor data and modeling vehicle behavior for self-driving algorithm testing.</span></li>
+                <li class="flex gap-2.5"><span style="color: var(--accent);">▸</span><span>Translated technical requirements into modular, reusable Python code across Agile sprints alongside senior developers.</span></li>
+                <li class="flex gap-2.5"><span style="color: var(--accent);">▸</span><span>Maintained Git workflows with peer code review and merge-conflict resolution; wrote unit tests with <code class="font-mono text-xs">pytest</code> and documented API endpoints.</span></li>
+              </ul>
+            </div>
+
+            <div class="card rounded-2xl p-6 space-y-3">
+              <div class="flex flex-wrap items-start justify-between gap-2">
+                <div>
+                  <span class="font-mono text-[11px] uppercase px-2 py-0.5 rounded-full border" style="border-color: var(--border); color: var(--muted);">Education</span>
+                  <h3 class="font-display font-bold text-xl mt-2">B.Tech — Computer Science &amp; Business Systems</h3>
+                  <p class="text-sm" style="color: var(--muted);">Vignana Bharathi Institute of Technology, Hyderabad</p>
+                </div>
+                <span class="font-mono text-xs px-2.5 py-1 rounded-lg border" style="border-color: var(--border); color: var(--muted);">Dec 2021 — Sep 2025</span>
+              </div>
+              <p class="font-mono text-xs" style="color: var(--accent);">CGPA: 7.0 / 10.0</p>
+            </div>
+          </div>
+
+          <!-- Certifications -->
+          <div class="lg:col-span-5 space-y-4">
+            <h3 class="font-display font-semibold text-lg flex items-center gap-2">
+              <i data-lucide="award" class="w-4 h-4" style="color: var(--accent);"></i>
+              <span>Certifications</span>
+            </h3>
+            <div class="space-y-3">
+              <div class="card rounded-xl p-4 flex items-center justify-between gap-3">
+                <div>
+                  <div class="font-semibold text-sm">AWS Academy Cloud Foundations</div>
+                  <div class="text-xs font-mono" style="color: var(--muted);">Amazon Web Services</div>
+                </div>
+                <i data-lucide="cloud" class="w-4 h-4 shrink-0" style="color: var(--accent);"></i>
+              </div>
+              <div class="card rounded-xl p-4 flex items-center justify-between gap-3">
+                <div>
+                  <div class="font-semibold text-sm">Google Data Analytics Professional Certificate</div>
+                  <div class="text-xs font-mono" style="color: var(--muted);">Google</div>
+                </div>
+                <i data-lucide="bar-chart-3" class="w-4 h-4 shrink-0" style="color: var(--accent);"></i>
+              </div>
+              <div class="card rounded-xl p-4 flex items-center justify-between gap-3">
+                <div>
+                  <div class="font-semibold text-sm">DSA using Java</div>
+                  <div class="text-xs font-mono" style="color: var(--muted);">Infosys</div>
+                </div>
+                <i data-lucide="code-2" class="w-4 h-4 shrink-0" style="color: var(--accent);"></i>
+              </div>
+              <div class="card rounded-xl p-4 flex items-center justify-between gap-3">
+                <div>
+                  <div class="font-semibold text-sm">Solutions Architecture Job Simulation</div>
+                  <div class="text-xs font-mono" style="color: var(--muted);">Forage</div>
+                </div>
+                <i data-lucide="layers" class="w-4 h-4 shrink-0" style="color: var(--accent);"></i>
+              </div>
+              <div class="card rounded-xl p-4 flex items-center justify-between gap-3">
+                <div>
+                  <div class="font-semibold text-sm">Software Development</div>
+                  <div class="text-xs font-mono" style="color: var(--muted);">Datacom</div>
+                </div>
+                <i data-lucide="terminal" class="w-4 h-4 shrink-0" style="color: var(--accent);"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 sm:py-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-5 space-y-5">
+            <p class="font-mono text-xs uppercase tracking-widest" style="color: var(--accent);">05 / Contact</p>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-tight">Have a role or idea? Let's build it.</h2>
+            <p class="text-sm sm:text-base leading-relaxed" style="color: var(--muted);">
+              Actively open to Full-Stack, Backend (Python/FastAPI/Node.js), and Data Engineering roles in Hyderabad, Visakhapatnam, or remote teams.
+            </p>
+
+            <div class="space-y-3 pt-1">
+              <div class="card rounded-xl p-3.5 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                  <i data-lucide="mail" class="w-4 h-4 shrink-0" style="color: var(--accent);"></i>
+                  <span class="text-sm font-mono truncate">pothkanmanideep@gmail.com</span>
+                </div>
+                <button id="copyEmailBtn" type="button" class="text-xs font-mono px-2.5 py-1 rounded-lg border shrink-0 hover:opacity-80" style="border-color: var(--border); background: var(--surface-2);">Copy</button>
+              </div>
+              <div class="card rounded-xl p-3.5 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <i data-lucide="phone" class="w-4 h-4 shrink-0" style="color: var(--accent);"></i>
+                  <span class="text-sm font-mono">+91 8328128584</span>
+                </div>
+                <button id="copyPhoneBtn" type="button" class="text-xs font-mono px-2.5 py-1 rounded-lg border shrink-0 hover:opacity-80" style="border-color: var(--border); background: var(--surface-2);">Copy</button>
+              </div>
+              <div class="flex flex-wrap gap-2.5 pt-1">
+                <a href="https://github.com/P-Manideep" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-mono border hover:opacity-80" style="border-color: var(--border); background: var(--surface);">
+                  <i data-lucide="github" class="w-3.5 h-3.5"></i> github.com/P-Manideep
+                </a>
+                <a href="https://www.linkedin.com/in/manideep-pothkan/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-mono border hover:opacity-80" style="border-color: var(--border); background: var(--surface);">
+                  <i data-lucide="linkedin" class="w-3.5 h-3.5"></i> linkedin.com/in/manideep-pothkan
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <form id="contactForm" class="card rounded-2xl p-6 space-y-4">
+              <div class="flex items-center justify-between">
+                <h3 class="font-display font-semibold text-lg">Quick Message Composer</h3>
+                <span class="font-mono text-[11px]" style="color: var(--muted);">Opens email client or copies draft</span>
+              </div>
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="senderName" class="block text-xs font-mono mb-1.5" style="color: var(--muted);">Your Name</label>
+                  <input id="senderName" type="text" required placeholder="Alex Rivera" class="w-full px-3.5 py-2 rounded-xl text-sm border outline-none" style="border-color: var(--border); background: var(--surface-2); color: var(--text);" />
+                </div>
+                <div>
+                  <label for="senderEmail" class="block text-xs font-mono mb-1.5" style="color: var(--muted);">Your Email</label>
+                  <input id="senderEmail" type="email" required placeholder="alex@company.com" class="w-full px-3.5 py-2 rounded-xl text-sm border outline-none" style="border-color: var(--border); background: var(--surface-2); color: var(--text);" />
+                </div>
+              </div>
+              <div>
+                <label for="msgSubject" class="block text-xs font-mono mb-1.5" style="color: var(--muted);">Subject</label>
+                <input id="msgSubject" type="text" required placeholder="Full-Stack Developer Opportunity" class="w-full px-3.5 py-2 rounded-xl text-sm border outline-none" style="border-color: var(--border); background: var(--surface-2); color: var(--text);" />
+              </div>
+              <div>
+                <label for="msgBody" class="block text-xs font-mono mb-1.5" style="color: var(--muted);">Message</label>
+                <textarea id="msgBody" rows="4" required placeholder="Hi Manideep, I checked out VerifyChain and your trading simulator..." class="w-full px-3.5 py-2 rounded-xl text-sm border outline-none resize-y" style="border-color: var(--border); background: var(--surface-2); color: var(--text);"></textarea>
+              </div>
+              <div class="flex flex-wrap gap-3">
+                <button type="submit" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm btn-accent">
+                  <i data-lucide="send" class="w-4 h-4"></i>
+                  <span>Open in Email App</span>
+                </button>
+                <button id="copyDraftBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium border hover:opacity-80" style="border-color: var(--border); background: var(--surface-2);">
+                  <i data-lucide="copy" class="w-4 h-4"></i>
+                  <span>Copy Message</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t py-8" style="border-color: var(--border);">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono" style="color: var(--muted);">
+      <div>© 2026 MANIDEEP POTHKAN · BUILT IN HYDERABAD</div>
+      <div class="flex items-center gap-5">
+        <a href="https://github.com/P-Manideep" target="_blank" rel="noopener noreferrer" class="hover:underline">GITHUB</a>
+        <a href="https://www.linkedin.com/in/manideep-pothkan/" target="_blank" rel="noopener noreferrer" class="hover:underline">LINKEDIN</a>
+        <a href="mailto:pothkanmanideep@gmail.com" class="hover:underline">EMAIL</a>
+        <button id="openResumeFooter" type="button" class="hover:underline">RESUME</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Project Deep-Dive Modal -->
+  <div id="projectModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+    <div class="card rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-2xl">
+      <div class="p-5 sm:p-6 border-b flex items-start justify-between gap-4 sticky top-0 z-10" style="border-color: var(--border); background: var(--surface);">
+        <div>
+          <div id="modalCategory" class="font-mono text-[11px] uppercase tracking-wider" style="color: var(--accent);"></div>
+          <h3 id="modalTitle" class="font-display font-bold text-2xl mt-1"></h3>
+        </div>
+        <button id="closeProjectModal" type="button" class="p-2 rounded-lg border hover:opacity-80" style="border-color: var(--border);" aria-label="Close modal">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="modalBody" class="p-5 sm:p-6 space-y-5"></div>
+    </div>
+  </div>
+
+  <!-- Interactive Mobile-Safe Resume Modal -->
+  <div id="resumeModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/75 backdrop-blur-sm">
+    <div class="card rounded-2xl w-full max-w-3xl max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="no-print px-5 py-3.5 border-b flex flex-wrap items-center justify-between gap-3" style="border-color: var(--border); background: var(--surface-2);">
+        <div class="flex items-center gap-2 font-mono text-xs">
+          <i data-lucide="file-text" class="w-4 h-4" style="color: var(--accent);"></i>
+          <span>Manideep_Pothkan_Resume.pdf (GitHub-Synced Preview)</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="printResumeBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold btn-accent">
+            <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+            <span>Print / Save PDF</span>
+          </button>
+          <button id="closeResumeModal" type="button" class="p-1.5 rounded-lg border hover:opacity-80" style="border-color: var(--border);" aria-label="Close resume">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+      <div id="resumeSheet" class="p-6 sm:p-8 overflow-y-auto space-y-5 text-sm leading-relaxed" style="background: var(--surface);">
+        <div class="text-center border-b pb-4" style="border-color: var(--border);">
+          <h2 class="font-display font-bold text-2xl tracking-wide">MANIDEEP POTHKAN</h2>
+          <p class="text-xs font-mono mt-1.5" style="color: var(--muted);">
+            Hyderabad, India | +91 8328128584 | pothkanmanideep@gmail.com | GitHub: P-Manideep | LinkedIn: manideep-pothkan
+          </p>
+        </div>
+        <div>
+          <h3 class="font-mono text-xs font-bold uppercase tracking-wider mb-1.5" style="color: var(--accent);">Summary</h3>
+          <p style="color: var(--muted);">Full-stack developer (React, TypeScript, FastAPI, Node.js) shipping live production apps across Neon PostgreSQL, Supabase, Vercel, and Render. Former Python Developer Intern at ADVI Group building autonomous-vehicle simulation modules with pytest and Agile workflows.</p>
+        </div>
+        <div>
+          <h3 class="font-mono text-xs font-bold uppercase tracking-wider mb-1.5" style="color: var(--accent);">Experience</h3>
+          <div class="flex flex-wrap justify-between font-semibold">
+            <span>Python Developer Intern — ADVI Group of Companies, Hyderabad</span>
+            <span class="font-mono text-xs" style="color: var(--muted);">Jan 2025 – Jun 2025</span>
+          </div>
+          <ul class="list-disc pl-5 mt-1 space-y-1 text-xs sm:text-sm" style="color: var(--muted);">
+            <li>Developed Python simulation scripts for autonomous-vehicle systems, processing sensor data and modeling vehicle behavior.</li>
+            <li>Delivered modular Python code in Agile sprints; maintained Git peer reviews, pytest unit tests, and API documentation.</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-mono text-xs font-bold uppercase tracking-wider mb-1.5" style="color: var(--accent);">Key Live Projects</h3>
+          <div class="space-y-2.5 text-xs sm:text-sm" style="color: var(--muted);">
+            <div><strong style="color: var(--text);">VerifyChain</strong> (TypeScript, React 18, Tailwind, FastAPI, Neon PostgreSQL) — Zero-knowledge Web Crypto SHA-256 hashing, custom PoW blockchain, public /verify portal, revocation blocks, Tamper Simulator.</div>
+            <div><strong style="color: var(--text);">AI-Powered Stock Trading Platform</strong> (React 18, Recharts, FastAPI, Neon, yfinance) — Paper trading simulator across 32 US equities with RSI/MACD/Bollinger signals, Sharpe ratio analytics, and JWT/RBAC auth.</div>
+            <div><strong style="color: var(--text);">DokanPro</strong> (React/Vite, Supabase PostgreSQL) — Live wholesale commerce platform with owner ledger dashboard, AI image-to-order flow, and trilingual (EN/HI/TE) catalog.</div>
+            <div><strong style="color: var(--text);">Synthetic Data Generator</strong> (Python, Streamlit, Pandas, Faker, Plotly) — 100K+ realistic ML records across 4 business scenarios with interactive quality dashboards.</div>
+          </div>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-4 pt-2 border-t" style="border-color: var(--border);">
+          <div>
+            <h3 class="font-mono text-xs font-bold uppercase tracking-wider mb-1" style="color: var(--accent);">Education</h3>
+            <div class="font-semibold text-xs sm:text-sm">B.Tech CSBS — VBIT, Hyderabad</div>
+            <div class="text-xs font-mono" style="color: var(--muted);">Dec 2021 – Sep 2025 · CGPA: 7.0</div>
+          </div>
+          <div>
+            <h3 class="font-mono text-xs font-bold uppercase tracking-wider mb-1" style="color: var(--accent);">Certifications</h3>
+            <div class="text-xs" style="color: var(--muted);">AWS Cloud Foundations · Google Data Analytics · Infosys DSA (Java) · Forage Solutions Architecture · Datacom Software Dev</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Command Palette Modal -->
+  <div id="cmdModal" class="hidden fixed inset-0 z-50 flex items-start justify-center pt-20 p-4 bg-black/70 backdrop-blur-sm">
+    <div class="card rounded-2xl w-full max-w-lg overflow-hidden shadow-2xl">
+      <div class="px-4 py-3 border-b flex items-center gap-3" style="border-color: var(--border);">
+        <i data-lucide="search" class="w-4 h-4" style="color: var(--accent);"></i>
+        <input id="cmdInput" type="text" placeholder="Jump to section, project, or action..." class="w-full bg-transparent text-sm outline-none" style="color: var(--text);" />
+        <kbd class="text-[10px] font-mono px-1.5 py-0.5 rounded border" style="border-color: var(--border); color: var(--muted);">ESC</kbd>
+      </div>
+      <div id="cmdList" class="max-h-72 overflow-y-auto p-2 space-y-1"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl text-xs font-mono shadow-lg border transition-all duration-200 opacity-0 pointer-events-none translate-y-2" style="background: var(--surface); border-color: var(--accent); color: var(--text);"></div>
+
+  <script>
+    const PROJECTS = [
+      {
+        id: 'verifychain',
+        num: '01',
+        name: 'VerifyChain',
+        repoName: 'verifychain-platform',
+        tagline: 'Zero-Knowledge Document Notarization & Proof-of-Work Blockchain',
+        categories: ['systems', 'fullstack'],
+        categoryLabel: 'Blockchain & Full-Stack',
+        updated: 'Dec 21, 2026',
+        commits: 22,
+        liveUrl: 'https://verifychain-platform.vercel.app',
+        apiDocsUrl: 'https://verifychain-platform.onrender.com/docs',
+        githubUrl: 'https://github.com/P-Manideep/verifychain-platform',
+        tech: ['TypeScript', 'React 18', 'Vite', 'Tailwind CSS', 'FastAPI', 'PostgreSQL', 'Neon', 'Web Crypto API', 'pytest'],
+        summary: 'Client-side SHA-256 document notarization platform backed by a custom Proof-of-Work blockchain persisted on Neon PostgreSQL. Files never leave the user\'s browser.',
+        highlights: [
+          'Zero-knowledge client-side SHA-256 hashing via Web Crypto API for complete file privacy',
+          'Custom PoW blockchain with thread-safe PostgreSQL persistence & immutable revocation blocks',
+          'Public /verify?hash= deep-link portal with printable verification certificates',
+          'Interactive Blockchain Explorer featuring a live Tamper Simulator and automated pytest suite'
+        ],
+        architecture: 'React 18 + TS (Vercel) → Web Crypto SHA-256 → FastAPI + SQLAlchemy (Render) → Neon PostgreSQL',
+        interactiveHash: true
+      },
+      {
+        id: 'stock-trading',
+        num: '02',
+        name: 'AI-Powered Stock Trading Platform',
+        repoName: 'ai-stock-trading-platform',
+        tagline: 'Real-Time Paper Trading Simulator & Technical Signal Engine',
+        categories: ['ai', 'fullstack'],
+        categoryLabel: 'AI / Fintech & Full-Stack',
+        updated: 'Dec 19, 2026',
+        commits: 10,
+        liveUrl: 'https://ai-stock-trading-platform-ruby.vercel.app/',
+        apiDocsUrl: 'https://ai-stock-trading-api.onrender.com/docs',
+        githubUrl: 'https://github.com/P-Manideep/ai-stock-trading-platform',
+        tech: ['React 18', 'Vite', 'Tailwind CSS', 'Recharts', 'FastAPI', 'PostgreSQL', 'Neon', 'yfinance', 'Python'],
+        summary: 'Full-stack $10,000 paper trading platform covering 32 NASDAQ/NYSE equities with live Yahoo Finance feeds, multi-timeframe Recharts charts, and automated technical-indicator signals.',
+        highlights: [
+          'Live Yahoo Finance (yfinance) pricing with cachetools TTL caching & ThreadPoolExecutor concurrency',
+          'Signal engine computing RSI 14, MACD 12/26/9, Bollinger Bands (20/2σ), and 7/21/50-day MAs with 7-day projections',
+          'JWT (HS256) + bcrypt authentication, RBAC admin guards, watchlists, and price alerts',
+          'Portfolio risk analytics tracking Sharpe ratio, annualized volatility, and realized/unrealized P/L'
+        ],
+        architecture: 'React 18 + Recharts (Vercel) → FastAPI + yfinance/cachetools (Render) → Neon PostgreSQL'
+      },
+      {
+        id: 'dokanpro',
+        num: '03',
+        name: 'DokanPro',
+        repoName: null,
+        tagline: 'Live Wholesale Commerce Platform with AI Image-to-Order',
+        categories: ['fullstack', 'ai'],
+        categoryLabel: 'Production Commerce',
+        updated: 'Live in Production',
+        commits: null,
+        liveUrl: 'https://dokanpro.vercel.app/',
+        githubUrl: null,
+        tech: ['React 18', 'Vite', 'Supabase', 'PostgreSQL', 'JavaScript'],
+        summary: 'End-to-end wholesale commerce platform featuring an owner ledger dashboard and a mobile-first customer ordering portal with AI-assisted photo ordering.',
+        highlights: [
+          'Owner operations dashboard managing orders, customers, inventory catalog, and financial ledger',
+          'AI-assisted image-to-order flow allowing customers to place orders directly from a photo',
+          'Trilingual catalog (English, Hindi, Telugu) powered by Supabase/PostgreSQL with real-time sync'
+        ],
+        architecture: 'React (Vite) Mobile-First Web App (Vercel) → Supabase Auth + Real-Time PostgreSQL'
+      },
+      {
+        id: 'synthetic-data',
+        num: '04',
+        name: 'Synthetic Data Generator',
+        repoName: 'synthetic-data-generator',
+        tagline: '100K+ Record ML Dataset Builder & Quality Dashboard',
+        categories: ['ai'],
+        categoryLabel: 'Data & ML Tooling',
+        updated: 'Feb 18, 2026',
+        commits: 9,
+        liveUrl: 'https://synthetic-data-generator-6utgy9n5mkwfn8pznpqcaq.streamlit.app/',
+        githubUrl: 'https://github.com/P-Manideep/synthetic-data-generator',
+        tech: ['Python', 'Streamlit', 'Pandas', 'NumPy', 'Faker', 'Plotly'],
+        summary: 'Interactive Streamlit web app generating 100K+ realistic synthetic ML training records with custom statistical distributions and instant Plotly validation.',
+        highlights: [
+          '4 pre-built industry generators: E-commerce Orders, Fraud Detection, IoT Sensor Data, and Customer Churn',
+          'Configurable schemas, statistical distributions, and one-click CSV dataset export via Faker',
+          'Real-time Plotly distribution and data-quality validation charts before export'
+        ],
+        architecture: 'Streamlit UI → Python / Pandas / NumPy / Faker Engine → Interactive Plotly Analytics'
+      }
+    ];
+
+    const SKILL_GROUPS = [
+      { title: 'Languages', icon: 'code-2', items: ['Python', 'TypeScript', 'JavaScript', 'SQL'] },
+      { title: 'Frontend', icon: 'layout', items: ['React 18', 'Vite', 'Tailwind CSS', 'Recharts', 'Material-UI'] },
+      { title: 'Backend & Security', icon: 'server', items: ['FastAPI', 'SQLAlchemy', 'Node.js', 'Express.js', 'Web Crypto API', 'JWT / bcrypt'] },
+      { title: 'Databases', icon: 'database', items: ['PostgreSQL', 'Neon', 'Supabase', 'MongoDB', 'MySQL', 'SQLite'] },
+      { title: 'Data & ML', icon: 'sparkles', items: ['Pandas', 'NumPy', 'scikit-learn', 'Plotly', 'Streamlit', 'yfinance', 'Faker'] },
+      { title: 'Cloud & Engineering', icon: 'cloud', items: ['Git', 'Docker', 'Vercel', 'Render', 'pytest'] }
+    ];
+
+    let state = {
+      filter: 'all',
+      search: '',
+      selectedSkill: null,
+      liveRepoStats: {}
+    };
+
+    // Toast helper
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('opacity-0', 'translate-y-2', 'pointer-events-none');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.add('opacity-0', 'translate-y-2', 'pointer-events-none');
+      }, 2400);
+    }
+
+    // Safe clipboard copy
+    function copyText(text, label) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(`${label} copied!`)).catch(() => fallbackCopy(text, label));
+      } else {
+        fallbackCopy(text, label);
+      }
+    }
+    function fallbackCopy(text, label) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast(`${label} copied!`); } catch (e) { showToast(`Copy failed — ${text}`); }
+      document.body.removeChild(ta);
+    }
+
+    // SHA-256 helper via Web Crypto API
+    async function computeSHA256(str) {
+      try {
+        const buf = new TextEncoder().encode(str);
+        const hashBuf = await crypto.subtle.digest('SHA-256', buf);
+        return Array.from(new Uint8Array(hashBuf)).map(b => b.toString(16).padStart(2, '0')).join('');
+      } catch (e) {
+        return 'Web Crypto unavailable in this context';
+      }
+    }
+
+    // Theme management
+    function applyTheme(dark) {
+      document.documentElement.classList.toggle('dark', dark);
+      const icon = document.getElementById('themeIcon');
+      if (icon) {
+        icon.setAttribute('data-lucide', dark ? 'sun' : 'moon');
+        lucide.createIcons();
+      }
+      try { localStorage.setItem('mp_theme', dark ? 'dark' : 'light'); } catch (e) {}
+    }
+
+    // Role typer
+    const ROLES = [
+      'Full-Stack Engineer (React + FastAPI)',
+      'Python & Autonomous Simulation Dev',
+      'TypeScript & PostgreSQL Architect',
+      'AI & Distributed Systems Builder'
+    ];
+    let roleIdx = 0;
+    function cycleRole() {
+      const el = document.getElementById('roleTyper');
+      if (!el) return;
+      roleIdx = (roleIdx + 1) % ROLES.length;
+      el.textContent = ROLES[roleIdx];
+    }
+
+    // Render Projects
+    function renderProjects() {
+      const grid = document.getElementById('projectsGrid');
+      const q = state.search.trim().toLowerCase();
+      const filtered = PROJECTS.filter(p => {
+        const matchCat = state.filter === 'all' || p.categories.includes(state.filter);
+        const matchSearch = !q || p.name.toLowerCase().includes(q) || p.tagline.toLowerCase().includes(q) || p.tech.some(t => t.toLowerCase().includes(q));
+        const matchSkill = !state.selectedSkill || p.tech.some(t => t.toLowerCase().includes(state.selectedSkill.toLowerCase()));
+        return matchCat && matchSearch && matchSkill;
+      });
+
+      const banner = document.getElementById('activeSkillBanner');
+      if (state.selectedSkill) {
+        banner.classList.remove('hidden');
+        banner.classList.add('flex');
+        document.getElementById('activeSkillName').textContent = state.selectedSkill;
+      } else {
+        banner.classList.add('hidden');
+        banner.classList.remove('flex');
+      }
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="md:col-span-2 card rounded-2xl p-10 text-center space-y-2"><p class="font-display font-semibold text-lg">No matching projects found</p><p class="text-xs font-mono" style="color: var(--muted);">Try clearing your search or skill filter.</p></div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => {
+        const liveStat = p.repoName && state.liveRepoStats[p.repoName];
+        const updatedText = liveStat ? `Updated ${liveStat.updated}` : p.updated;
+        return `
+          <article class="card card-hover rounded-2xl p-6 flex flex-col justify-between gap-5 ${state.selectedSkill ? 'skill-highlight' : ''}">
+            <div class="space-y-3.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-xs px-2.5 py-0.5 rounded-full" style="background: var(--accent-bg); color: var(--accent);">${p.num} · ${p.categoryLabel}</span>
+                <span class="font-mono text-[11px]" style="color: var(--muted);">${updatedText}</span>
+              </div>
+              <div>
+                <h3 class="font-display font-bold text-xl tracking-tight">${p.name}</h3>
+                <p class="text-xs font-mono mt-0.5" style="color: var(--muted);">${p.tagline}</p>
+              </div>
+              <p class="text-sm leading-relaxed" style="color: var(--muted);">${p.summary}</p>
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                ${p.tech.slice(0, 6).map(t => `<span class="text-[11px] font-mono px-2 py-0.5 rounded-md border" style="border-color: var(--border); background: var(--surface-2); color: var(--muted);">${t}</span>`).join('')}
+              </div>
+            </div>
+            <div class="pt-4 border-t flex flex-wrap items-center justify-between gap-2" style="border-color: var(--border);">
+              <div class="flex items-center gap-2">
+                <a href="${p.liveUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold btn-accent">
+                  <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                  <span>Live App</span>
+                </a>
+                ${p.githubUrl ? `
+                  <a href="${p.githubUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono border hover:opacity-80" style="border-color: var(--border); background: var(--surface-2);">
+                    <i data-lucide="github" class="w-3.5 h-3.5"></i>
+                    <span>Repo</span>
+                  </a>` : `<span class="text-[11px] font-mono px-2.5 py-1 rounded-lg border" style="border-color: var(--border); color: var(--muted);">Private Prod</span>`}
+              </div>
+              <button type="button" data-project-id="${p.id}" class="open-project-btn inline-flex items-center gap-1 text-xs font-mono font-semibold hover:underline" style="color: var(--accent);">
+                <span>Deep Dive</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+      grid.querySelectorAll('.open-project-btn').forEach(btn => {
+        btn.addEventListener('click', () => openProjectModal(btn.dataset.projectId));
+      });
+    }
+
+    // Render Skills
+    function renderSkills() {
+      const grid = document.getElementById('skillsGrid');
+      grid.innerHTML = SKILL_GROUPS.map(g => `
+        <div class="card rounded-2xl p-5 space-y-3.5">
+          <div class="flex items-center gap-2 font-display font-semibold text-base">
+            <i data-lucide="${g.icon}" class="w-4 h-4" style="color: var(--accent);"></i>
+            <span>${g.title}</span>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            ${g.items.map(item => {
+              const active = state.selectedSkill === item;
+              return `<button type="button" data-skill="${item}" class="skill-btn text-xs font-mono px-2.5 py-1 rounded-lg border transition-colors ${active ? 'pill-active' : 'hover:opacity-80'}" style="${active ? '' : 'border-color: var(--border); background: var(--surface-2); color: var(--text);'}">${item}</button>`;
+            }).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      lucide.createIcons();
+      grid.querySelectorAll('.skill-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const skill = btn.dataset.skill;
+          state.selectedSkill = state.selectedSkill === skill ? null : skill;
+          renderSkills();
+          renderProjects();
+          if (state.selectedSkill) {
+            document.getElementById('work').scrollIntoView({ behavior: 'smooth' });
+            showToast(`Filtered projects by ${skill}`);
+          }
+        });
+      });
+    }
+
+    // Project Modal
+    function openProjectModal(id) {
+      const p = PROJECTS.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById('modalCategory').textContent = `${p.num} · ${p.categoryLabel} · ${p.updated}`;
+      document.getElementById('modalTitle').textContent = p.name;
+
+      const hashBox = p.interactiveHash ? `
+        <div class="rounded-xl p-4 border space-y-2.5" style="border-color: var(--accent); background: var(--surface-2);">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-xs font-semibold" style="color: var(--accent);">Live Zero-Knowledge SHA-256 Sandbox</span>
+            <span class="font-mono text-[10px]" style="color: var(--muted);">Browser Web Crypto API</span>
+          </div>
+          <input id="zkHashInput" type="text" value="VerifyChain-Document-2026" placeholder="Type any document text to hash locally..." class="w-full px-3 py-1.5 rounded-lg text-xs font-mono border outline-none" style="border-color: var(--border); background: var(--surface); color: var(--text);" />
+          <div id="zkHashOutput" class="font-mono text-[11px] break-all p-2 rounded border" style="border-color: var(--border); background: var(--surface); color: var(--muted);">Computing SHA-256...</div>
+        </div>` : '';
+
+      document.getElementById('modalBody').innerHTML = `
+        <p class="text-sm leading-relaxed" style="color: var(--muted);">${p.summary}</p>
+        <div class="rounded-xl p-4 border space-y-1.5" style="border-color: var(--border); background: var(--surface-2);">
+          <div class="font-mono text-[11px] uppercase" style="color: var(--accent);">System Architecture</div>
+          <div class="font-mono text-xs leading-relaxed">${p.architecture}</div>
+        </div>
+        <div class="space-y-2">
+          <div class="font-mono text-xs uppercase" style="color: var(--accent);">Engineering Highlights</div>
+          <ul class="space-y-2 text-sm" style="color: var(--muted);">
+            ${p.highlights.map(h => `<li class="flex gap-2"><span style="color: var(--accent);">▸</span><span>${h}</span></li>`).join('')}
+          </ul>
+        </div>
+        ${hashBox}
+        <div class="flex flex-wrap gap-1.5">
+          ${p.tech.map(t => `<span class="text-xs font-mono px-2.5 py-1 rounded-lg border" style="border-color: var(--border); background: var(--surface-2);">${t}</span>`).join('')}
+        </div>
+        <div class="pt-4 border-t flex flex-wrap gap-2.5" style="border-color: var(--border);">
+          <a href="${p.liveUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold btn-accent">
+            <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Launch Live App
+          </a>
+          ${p.githubUrl ? `<a href="${p.githubUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-mono border hover:opacity-80" style="border-color: var(--border); background: var(--surface-2);"><i data-lucide="github" class="w-3.5 h-3.5"></i> View Source Code</a>` : ''}
+          ${p.apiDocsUrl ? `<a href="${p.apiDocsUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-mono border hover:opacity-80" style="border-color: var(--border); background: var(--surface-2);"><i data-lucide="book-open" class="w-3.5 h-3.5"></i> FastAPI Docs</a>` : ''}
+        </div>
+      `;
+
+      document.getElementById('projectModal').classList.remove('hidden');
+      lucide.createIcons();
+
+      if (p.interactiveHash) {
+        const inp = document.getElementById('zkHashInput');
+        const out = document.getElementById('zkHashOutput');
+        const updateHash = async () => { out.textContent = 'SHA-256: ' + await computeSHA256(inp.value); };
+        inp.addEventListener('input', updateHash);
+        updateHash();
+      }
+    }
+
+    // Terminal Logic
+    async function runTerminalCommand(raw) {
+      const cmd = raw.trim();
+      if (!cmd) return;
+      const out = document.getElementById('terminalOutput');
+      const appendLine = (html) => {
+        const div = document.createElement('div');
+        div.innerHTML = html;
+        out.appendChild(div);
+        out.scrollTop = out.scrollHeight;
+      };
+
+      const safeCmd = cmd.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      appendLine(`<span style="color: var(--accent);">➜</span> <span class="font-semibold">${safeCmd}</span>`);
+
+      const lower = cmd.toLowerCase();
+      if (lower === 'clear') {
+        out.innerHTML = '<div style="color: var(--muted);">// Terminal cleared. Type "help" for commands.</div>';
+        return;
+      }
+      if (lower === 'help') {
+        appendLine('<div class="pl-3" style="color: var(--muted);">Commands: <strong>whoami</strong>, <strong>projects</strong>, <strong>skills</strong>, <strong>experience</strong>, <strong>contact</strong>, <strong>hash &lt;text&gt;</strong>, <strong>resume</strong>, <strong>clear</strong></div>');
+      } else if (lower === 'whoami') {
+        appendLine('<div class="pl-3" style="color: var(--muted);">Manideep Pothkan — Full-Stack &amp; Python Developer · B.Tech CSBS (2025) · Hyderabad, India</div>');
+      } else if (lower === 'projects') {
+        appendLine('<div class="pl-3 space-y-0.5" style="color: var(--muted);">' + PROJECTS.map(p => `<div>${p.num}. <strong>${p.name}</strong> — ${p.liveUrl.replace('https://', '')}</div>`).join('') + '</div>');
+      } else if (lower === 'skills') {
+        appendLine('<div class="pl-3" style="color: var(--muted);">Python, TypeScript, JS, SQL · React 18, Tailwind, FastAPI, Node.js · Neon/Supabase Postgres, MongoDB, MySQL, SQLite · Docker, pytest, Vercel, Render</div>');
+      } else if (lower === 'experience') {
+        appendLine('<div class="pl-3" style="color: var(--muted);">Python Developer Intern @ ADVI Group of Companies (Jan–Jun 2025): Autonomous-vehicle simulation scripts, Agile sprints, Git workflows, pytest.</div>');
+      } else if (lower === 'contact') {
+        appendLine('<div class="pl-3" style="color: var(--muted);">Email: pothkanmanideep@gmail.com · Phone: +91 8328128584 · GitHub: @P-Manideep</div>');
+      } else if (lower === 'resume') {
+        document.getElementById('resumeModal').classList.remove('hidden');
+        appendLine('<div class="pl-3" style="color: var(--muted);">Opening interactive resume preview...</div>');
+      } else if (lower.startsWith('hash ')) {
+        const text = cmd.slice(5);
+        const digest = await computeSHA256(text);
+        appendLine(`<div class="pl-3 break-all" style="color: var(--muted);">SHA-256("${safeCmd.slice(5)}"): <span style="color: var(--accent);">${digest}</span></div>`);
+      } else {
+        appendLine(`<div class="pl-3" style="color: var(--muted);">Command not found: ${safeCmd}. Try <strong>help</strong>.</div>`);
+      }
+    }
+
+    // Command Palette
+    const CMD_ITEMS = [
+      { label: 'Jump to Projects', hint: 'Section', action: () => document.getElementById('work').scrollIntoView({ behavior: 'smooth' }) },
+      { label: 'Jump to Interactive Stack', hint: 'Section', action: () => document.getElementById('skills').scrollIntoView({ behavior: 'smooth' }) },
+      { label: 'Jump to Experience & Education', hint: 'Section', action: () => document.getElementById('experience').scrollIntoView({ behavior: 'smooth' }) },
+      { label: 'Jump to Contact', hint: 'Section', action: () => document.getElementById('contact').scrollIntoView({ behavior: 'smooth' }) },
+      { label: 'Open Interactive Resume', hint: 'Modal', action: () => document.getElementById('resumeModal').classList.remove('hidden') },
+      { label: 'Toggle Dark / Light Theme', hint: 'Theme', action: () => applyTheme(!document.documentElement.classList.contains('dark')) },
+      { label: 'Copy Email (pothkanmanideep@gmail.com)', hint: 'Clipboard', action: () => copyText('pothkanmanideep@gmail.com', 'Email') },
+      ...PROJECTS.map(p => ({ label: `Inspect ${p.name}`, hint: 'Project', action: () => openProjectModal(p.id) }))
+    ];
+
+    function renderCmdList(query = '') {
+      const list = document.getElementById('cmdList');
+      const q = query.trim().toLowerCase();
+      const matched = CMD_ITEMS.filter(i => !q || i.label.toLowerCase().includes(q) || i.hint.toLowerCase().includes(q));
+      list.innerHTML = matched.map((item, idx) => `
+        <button type="button" data-cmd-idx="${idx}" class="cmd-row w-full px-3 py-2.5 rounded-xl flex items-center justify-between text-left text-sm transition-colors hover:opacity-90" style="background: var(--surface-2);">
+          <span>${item.label}</span>
+          <span class="font-mono text-[11px]" style="color: var(--muted);">${item.hint}</span>
+        </button>
+      `).join('') || '<div class="p-4 text-center text-xs font-mono" style="color: var(--muted);">No matching commands</div>';
+
+      list.querySelectorAll('.cmd-row').forEach((btn, i) => {
+        btn.addEventListener('click', () => {
+          document.getElementById('cmdModal').classList.add('hidden');
+          matched[i].action();
+        });
+      });
+    }
+
+    // Optional live GitHub metadata refresh (graceful fallback)
+    async function syncGitHubMetadata() {
+      try {
+        const res = await fetch('https://api.github.com/users/P-Manideep/repos?sort=updated&per_page=20');
+        if (!res.ok) return;
+        const repos = await res.json();
+        if (!Array.isArray(repos)) return;
+        document.getElementById('githubRepoCount').textContent = String(repos.length);
+        repos.forEach(r => {
+          const d = new Date(r.pushed_at || r.updated_at);
+          state.liveRepoStats[r.name] = {
+            stars: r.stargazers_count || 0,
+            updated: d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+          };
+        });
+        document.getElementById('githubSyncStatus').textContent = `Live GitHub API synced (${repos.length} repos)`;
+        renderProjects();
+      } catch (e) {
+        // Fallback silently to verified Dec 2026 snapshot
+      }
+    }
+
+    // Init
+    window.addEventListener('DOMContentLoaded', () => {
+      try {
+        const saved = localStorage.getItem('mp_theme');
+        if (saved === 'light') applyTheme(false);
+        else applyTheme(true);
+      } catch (e) {
+        applyTheme(true);
+      }
+
+      renderProjects();
+      renderSkills();
+      lucide.createIcons();
+      setInterval(cycleRole, 3200);
+      syncGitHubMetadata();
+
+      // Theme toggle
+      document.getElementById('themeToggle').addEventListener('click', () => {
+        applyTheme(!document.documentElement.classList.contains('dark'));
+      });
+
+      // Mobile menu
+      const mobileMenu = document.getElementById('mobileMenu');
+      document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+      document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      });
+
+      // Project filters & search
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.filter = btn.dataset.filter;
+          document.querySelectorAll('.filter-btn').forEach(b => {
+            b.classList.remove('pill-active');
+            b.style.background = 'var(--surface)';
+          });
+          btn.classList.add('pill-active');
+          btn.style.background = '';
+          renderProjects();
+        });
+      });
+      document.getElementById('projectSearch').addEventListener('input', e => {
+        state.search = e.target.value;
+        renderProjects();
+      });
+      document.getElementById('clearSkillFilter').addEventListener('click', () => {
+        state.selectedSkill = null;
+        renderSkills();
+        renderProjects();
+      });
+
+      // Terminal
+      document.getElementById('terminalForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const inp = document.getElementById('terminalInput');
+        runTerminalCommand(inp.value);
+        inp.value = '';
+      });
+      document.querySelectorAll('.term-chip').forEach(chip => {
+        chip.addEventListener('click', () => runTerminalCommand(chip.dataset.termCmd));
+      });
+      document.getElementById('clearTermBtn').addEventListener('click', () => runTerminalCommand('clear'));
+
+      // Modals
+      const projectModal = document.getElementById('projectModal');
+      document.getElementById('closeProjectModal').addEventListener('click', () => projectModal.classList.add('hidden'));
+      projectModal.addEventListener('click', e => { if (e.target === projectModal) projectModal.classList.add('hidden'); });
+
+      const resumeModal = document.getElementById('resumeModal');
+      ['openResumeNav', 'openResumeHero', 'openResumeMobile', 'openResumeFooter'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          resumeModal.classList.remove('hidden');
+        });
+      });
+      document.getElementById('closeResumeModal').addEventListener('click', () => resumeModal.classList.add('hidden'));
+      resumeModal.addEventListener('click', e => { if (e.target === resumeModal) resumeModal.classList.add('hidden'); });
+      document.getElementById('printResumeBtn').addEventListener('click', () => window.print());
+
+      // Command Palette
+      const cmdModal = document.getElementById('cmdModal');
+      const cmdInput = document.getElementById('cmdInput');
+      const openCmd = () => {
+        mobileMenu.classList.add('hidden');
+        cmdModal.classList.remove('hidden');
+        cmdInput.value = '';
+        renderCmdList('');
+        setTimeout(() => cmdInput.focus(), 40);
+      };
+      document.getElementById('cmdPaletteBtn').addEventListener('click', openCmd);
+      document.getElementById('cmdPaletteMobile').addEventListener('click', openCmd);
+      cmdInput.addEventListener('input', e => renderCmdList(e.target.value));
+      cmdModal.addEventListener('click', e => { if (e.target === cmdModal) cmdModal.classList.add('hidden'); });
+
+      document.addEventListener('keydown', e => {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          openCmd();
+        } else if (e.key === 'Escape') {
+          cmdModal.classList.add('hidden');
+          projectModal.classList.add('hidden');
+          resumeModal.classList.add('hidden');
+        }
+      });
+
+      // Contact buttons & form
+      document.getElementById('copyEmailBtn').addEventListener('click', () => copyText('pothkanmanideep@gmail.com', 'Email'));
+      document.getElementById('copyPhoneBtn').addEventListener('click', () => copyText('+91 8328128584', 'Phone'));
+
+      document.getElementById('contactForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const name = document.getElementById('senderName').value.trim();
+        const email = document.getElementById('senderEmail').value.trim();
+        const subject = document.getElementById('msgSubject').value.trim();
+        const body = document.getElementById('msgBody').value.trim();
+        const fullBody = `From: ${name} (${email})\n\n${body}`;
+        const mailto = `mailto:pothkanmanideep@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(fullBody)}`;
+        window.location.href = mailto;
+        showToast('Opening email composer...');
+      });
+
+      document.getElementById('copyDraftBtn').addEventListener('click', () => {
+        const name = document.getElementById('senderName').value.trim() || 'Recruiter / Collaborator';
+        const subject = document.getElementById('msgSubject').value.trim() || 'Opportunity';
+        const body = document.getElementById('msgBody').value.trim() || 'Hi Manideep, let\'s connect!';
+        copyText(`Subject: ${subject}\n\n${body}\n\n— ${name}`, 'Message draft');
+      });
+
+      // Scroll progress & nav active highlight
+      window.addEventListener('scroll', () => {
+        const doc = document.documentElement;
+        const pct = doc.scrollHeight > doc.clientHeight ? (doc.scrollTop / (doc.scrollHeight - doc.clientHeight)) * 100 : 0;
+        document.getElementById('scrollProgress').style.width = `${Math.min(100, Math.max(0, pct))}%`;
+      }, { passive: true });
+
+      const sections = ['about', 'work', 'skills', 'experience', 'contact'];
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            document.querySelectorAll('.nav-link').forEach(a => {
+              a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id);
+            });
+          }
+        });
+      }, { rootMargin: '-35% 0px -55% 0px' });
+      sections.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) observer.observe(el);
+      });
+    });
+  </script>
+</body>
+</html>
